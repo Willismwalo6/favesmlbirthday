@@ -19,7 +19,7 @@ export default function Confetti({ burst, pieces = 60, className = '', fromTop =
       const value = Math.sin(seed * 9973 + burst * 31) * 10000;
       return value - Math.floor(value);
     };
-    return Array.from({ length: reduce ? 0 : pieces }, (_, index) => {
+    return Array.from({ length: reduce ? 0 : Math.round(pieces * 1.6) }, (_, index) => {
       const color = COLORS[index % COLORS.length];
       const isHeart = index % 5 === 0;
       const size = 6 + random(index + 1) * 8;

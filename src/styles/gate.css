@@ -1,0 +1,40 @@
+/* ------------------------------- PIN gate -------------------------------- */
+.gate {
+  position: relative; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+  padding: 1.2rem; overflow: hidden;
+}
+.gate--overlay { position: fixed; inset: 0; z-index: 170; background: rgba(77, 33, 51, 0.5); backdrop-filter: blur(6px); }
+.gate__card {
+  position: relative; z-index: 2; width: min(380px, 100%); display: flex; flex-direction: column; align-items: center;
+  gap: 0.7rem; padding: 1.6rem 1.4rem; text-align: center; border-radius: 28px;
+  background: linear-gradient(165deg, rgba(255, 253, 250, 0.96), rgba(255, 240, 232, 0.94));
+  border: 1px solid var(--hairline); box-shadow: var(--shadow-lift), inset 0 0 0 6px rgba(245, 198, 213, 0.25);
+  max-height: calc(100dvh - 2rem); overflow-y: auto;
+}
+.gate__card > * { flex-shrink: 0; }
+.gate__title { margin: 0; font-family: var(--font-hand); font-size: 2rem; line-height: 1.15; color: var(--berry); }
+.gate__text { font-size: 0.82rem; color: var(--berry); }
+.gate__input {
+  width: 100%; padding: 0.65rem 1rem; text-align: center; font: 400 1rem var(--font-body); color: var(--berry);
+  background: #fff; border: 1px solid var(--rose-line); border-radius: var(--radius-pill);
+}
+.gate__input:focus { outline: 2px solid var(--rose); }
+.gate__dots { display: flex; gap: 1rem; font-size: 2rem; line-height: 1; color: rgba(201, 120, 150, 0.22); }
+.gate__dots span { transition: color 0.2s, transform 0.3s var(--ease-soft); }
+.gate__dots .is-on { color: var(--dusty); transform: scale(1.25); }
+.gate__dots.is-wrong { animation: gateShake 0.4s; }
+.gate__error { min-height: 1.3em; font-size: 0.74rem; color: #9a3b56; }
+.gate__pad { display: grid; grid-template-columns: repeat(3, 64px); gap: 0.6rem; }
+.gate__pad button {
+  height: 54px; border-radius: 50%; cursor: pointer; font: 500 1.3rem var(--font-display); color: var(--berry);
+  background: linear-gradient(160deg, #fff, #fbe0e8); border: 1px solid var(--rose-line);
+  box-shadow: 0 6px 14px rgba(113, 54, 79, 0.1); transition: transform 0.15s;
+}
+.gate__pad button:active { transform: scale(0.9); background: var(--blush); }
+.gate__pad button:disabled { opacity: 0.5; }
+.gate__switch { background: none; border: 0; cursor: pointer; font: 600 1.1rem var(--font-hand); color: var(--dusty); text-decoration: underline; }
+.gate__code { font: 600 1.4rem var(--font-display); letter-spacing: 0.08em; padding: 0.6rem 1rem; border: 1px dashed var(--gold); border-radius: 14px; }
+.gate__link { font-size: 0.7rem; word-break: break-all; opacity: 0.8; }
+.gate__wa { text-decoration: none; }
+.gate__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+@keyframes gateShake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }

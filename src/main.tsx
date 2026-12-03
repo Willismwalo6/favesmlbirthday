@@ -6,6 +6,8 @@ import './styles/mascots.css';
 import './styles/sections.css';
 import './styles/studio.css';
 import './styles/polish.css';
+import './styles/gate.css';
+import './styles/play.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -43,7 +43,7 @@ export default function MusicPlayer() {
     <div className={`music ${open ? 'is-open' : ''}`}>
       <button
         type="button"
-        className="music__toggle"
+        className={`music__toggle ${trackUrl && !playing ? 'is-inviting' : ''}`}
         onClick={() => void toggle()}
         aria-pressed={playing}
         aria-label={
@@ -87,6 +87,12 @@ export default function MusicPlayer() {
           <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
+
+      {trackUrl && !playing && !open && (
+        <button type="button" className="music__hint" tabIndex={-1} aria-hidden="true" onClick={() => void toggle()}>
+          Tap here to play music ♫
+        </button>
+      )}
 
       <div className="music__panel" id="music-panel" hidden={!open}>
         <p className="music__track">

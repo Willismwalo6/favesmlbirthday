@@ -1,0 +1,54 @@
+/* ----------------------- taps, wanderers, balloons ----------------------- */
+.mascot { pointer-events: auto; cursor: pointer; }
+.mascot.do-spin .mascot__svg { animation: doSpin 0.8s var(--ease-soft); }
+.mascot.do-jump .mascot__svg { animation: doJump 0.8s ease; }
+.mascot.do-wiggle .mascot__svg { animation: doWiggle 0.8s ease; }
+
+.play__say {
+  position: fixed; z-index: 100; translate: -50% -100%; white-space: nowrap; pointer-events: none;
+  padding: 0.35rem 0.9rem; border-radius: var(--radius-pill); background: var(--paper);
+  border: 1px solid var(--hairline); box-shadow: var(--shadow-soft);
+  font: 600 1.1rem var(--font-hand); color: var(--berry); animation: sayPop 1.8s ease forwards;
+}
+
+.friend { position: fixed; z-index: 65; bottom: 7vh; left: 0; animation: roam 15s linear 3s both; }
+.friend--cupid { bottom: 55vh; }
+.friend--back { animation-name: roamBack; }
+.friend:has([class*='do-']):hover { animation-play-state: paused; }
+
+.floaty {
+  position: fixed; z-index: 60; top: 100%; width: 38px; height: 48px; padding: 0; border: 0; cursor: pointer;
+  border-radius: 50% 50% 46% 46% / 56% 56% 44% 44%; opacity: 0.85;
+  background: radial-gradient(circle at 34% 28%, #fff 0, transparent 34%), linear-gradient(160deg, #f9c8d7, #cf7593);
+  animation-name: rise; animation-timing-function: linear; animation-fill-mode: both;
+}
+.floaty--1 { background: radial-gradient(circle at 34% 28%, #fff 0, transparent 34%), linear-gradient(160deg, #f7e6c8, #c9a25e); }
+.floaty--2 { background: radial-gradient(circle at 34% 28%, #fff 0, transparent 34%), linear-gradient(160deg, #e9a3bb, #71364f); }
+.floaty::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 42px; background: var(--dusty); opacity: 0.5; }
+
+/* music invitation */
+.music__toggle.is-inviting { animation: musicHop 1.8s ease-in-out infinite; border-color: var(--dusty); }
+.music__hint {
+  position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; z-index: 85; white-space: nowrap; cursor: pointer;
+  padding: 0.35rem 0.8rem; border: 0; border-radius: var(--radius-pill); color: #fff;
+  background: linear-gradient(135deg, var(--rose), var(--dusty)); box-shadow: var(--shadow-soft);
+  font: 600 1rem var(--font-hand); animation: musicHop 1.8s ease-in-out 0.15s infinite;
+}
+.music__hint::before { content: ''; position: absolute; bottom: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom-color: var(--rose); }
+
+@media (max-width: 720px) {
+  .floaty:nth-of-type(even) { display: none; }
+  .floaty { width: 30px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music__toggle.is-inviting, .music__hint { animation: none; }
+}
+
+@keyframes doSpin { to { transform: rotate(360deg); } }
+@keyframes doJump { 30% { transform: translateY(-34px) scale(1.1); } 55% { transform: translateY(0) scale(1.12, 0.88); } 75% { transform: translateY(-12px); } }
+@keyframes doWiggle { 20%, 60% { transform: rotate(-18deg) scale(1.12); } 40%, 80% { transform: rotate(18deg) scale(1.12); } }
+@keyframes sayPop { 0% { opacity: 0; scale: 0.5; } 12%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+@keyframes roam { from { transform: translateX(-110px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes roamBack { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-110px); } }
+@keyframes rise { from { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-65vh) rotate(7deg); } to { transform: translateY(calc(-100vh - 110px)) rotate(-4deg); } }
+@keyframes musicHop { 0%, 55%, 100% { transform: translateY(0); } 65% { transform: translateY(-7px); } 75% { transform: translateY(0); } 85% { transform: translateY(-4px); } }

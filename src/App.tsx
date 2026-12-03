@@ -7,6 +7,8 @@ import HeartCompanion from './components/HeartCompanion';
 import ScrollProgress from './components/ScrollProgress';
 import { LegalLayer, openLegal } from './components/Legal';
 import FooterSurprise from './components/FooterSurprise';
+import PinGate from './components/PinGate';
+import PlayLayer from './components/PlayLayer';
 import Welcome from './sections/Welcome';
 import Countdown from './sections/Countdown';
 import BirthdayHero from './sections/BirthdayHero';
@@ -74,9 +76,14 @@ function Experience() {
           <button type="button" onClick={() => window.dispatchEvent(new Event('faves:consent-reset'))}>
             Cookie settings
           </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('faves:invite'))}>Invite my partner ♡</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" onClick={() => window.dispatchEvent(new Event('faves:lock'))}>Lock</button>
         </nav>
       </footer>
       <HeartCompanion />
+      <PlayLayer />
       <ScrollProgress />
       <StudioFab />
       <PhotoStudio />
@@ -87,12 +94,14 @@ function Experience() {
 
 export default function App() {
   return (
-    <PhotoProvider>
-      <ProgressProvider>
-        <MoodProvider>
-          <Experience />
-        </MoodProvider>
-      </ProgressProvider>
-    </PhotoProvider>
+    <PinGate>
+      <PhotoProvider>
+        <ProgressProvider>
+          <MoodProvider>
+            <Experience />
+          </MoodProvider>
+        </ProgressProvider>
+      </PhotoProvider>
+    </PinGate>
   );
 }
